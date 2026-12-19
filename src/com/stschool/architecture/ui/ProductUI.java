@@ -6,6 +6,7 @@ import com.stschool.architecture.model.Product;
 import java.util.Scanner;
 
 public class ProductUI {
+
     public  void addProduct(){
         System.out.println("Add a product");
         Scanner sc = new Scanner(System.in);
@@ -19,8 +20,15 @@ public class ProductUI {
         String category = sc.next();
         System.out.println("Please enter the product description:");
         String description = sc.next();
-        Product product = new Product(name,description,price,quantity,category);
+        Product product = new Product();
+        product.setName(name);
+        product.setPrice(price);
+        product.setQuantity(quantity);
+        product.setCategory(category);
+        product.setDescription(description);
         ProductController productController = new ProductController();
-        productController.createProduct(product);
+        System.out.println(product);
+        Product creted =  productController.createProduct(product);
+        System.out.println( "Product Details " + creted);
     }
 }

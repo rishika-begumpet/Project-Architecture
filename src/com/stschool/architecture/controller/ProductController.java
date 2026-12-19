@@ -1,14 +1,18 @@
 package com.stschool.architecture.controller;
 
 import com.stschool.architecture.model.Product;
+import com.stschool.architecture.service.ProductService;
 
 public class ProductController {
-    public void createProduct(Product product){
+    public Product createProduct(Product product){
         System.out.println("Creating product...");
-        System.out.println("Product Name : " + product.name);
-        System.out.println("Product Description : " + product.description);
-        System.out.println("Product Price : " + product.price);
-        System.out.println("Product Quantity : " + product.quantity);
-        System.out.println("Product Category : " + product.category);
+        System.out.println("Product Name : " + product.getName());
+        System.out.println("Product Description : " + product.getDescription());
+        System.out.println("Product Price : " + product.getPrice());
+        System.out.println("Product Quantity : " + product.getQuantity());
+        System.out.println("Product Category : " + product.getCategory());
+        ProductService productService = new ProductService();
+        Product createdProduct = productService.createProduct(product);
+        return createdProduct;
     }
 }
