@@ -2,12 +2,13 @@ package com.stschool.architecture.ui;
 
 import com.stschool.architecture.controller.CustomerController;
 import com.stschool.architecture.model.Customer;
+import com.stschool.architecture.util.ScannerUtil;
 
 import java.util.Scanner;
 
 public class CustomerUI {
     public void registerform(){
-        Scanner scanner =new Scanner(System.in);
+        Scanner scanner = ScannerUtil.getScanner();
         System.out.print("Enter your name: ");
         String name = scanner.next();
         System.out.print("Enter your age: ");
@@ -24,6 +25,7 @@ public class CustomerUI {
         String phone = scanner.next();
         System.out.print("Enter your email: ");
         String email = scanner.next();
+        ScannerUtil.closed();
         Customer customer = new Customer(name,age,gender,address,city,country,phone,email);
         CustomerController customerController = new CustomerController();
         customerController.register(customer);

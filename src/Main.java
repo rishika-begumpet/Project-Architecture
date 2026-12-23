@@ -1,3 +1,4 @@
+import com.stschool.architecture.MainMenu;
 import com.stschool.architecture.model.Customer;
 import com.stschool.architecture.ui.CustomerUI;
 import com.stschool.architecture.ui.OrderUI;
@@ -13,7 +14,7 @@ public static void main(String[] args) {
 
     productUI.addProduct();
 
-     */
     OrderUI orderUI = new OrderUI();
-    orderUI.orderr();
+    orderUI.orderr(); */
+    MainMenu.mainMenu();
 }
