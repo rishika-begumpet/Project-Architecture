@@ -2,33 +2,44 @@ package com.stschool.architecture.ui;
 
 import com.stschool.architecture.controller.ProductController;
 import com.stschool.architecture.model.Product;
+import com.stschool.architecture.service.ProductService;
+import com.stschool.architecture.util.ScannerUtil;
 
 import java.util.Scanner;
 
 public class ProductUI {
+    private final ProductController productController;
 
-    public  void addProduct(){
+    public ProductUI() {
+        this.productController  = new ProductController() ;
+    }
+
+    public void addProduct() {
         System.out.println("Add a product");
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = ScannerUtil.getScanner();
+        scanner.nextLine();
         System.out.println("Please enter the product name:");
-        String name = sc.nextLine();
+        String name = scanner.nextLine();
         System.out.println("Please enter the product price:");
-        double price = sc.nextDouble();
+        double price = scanner.nextDouble();
         System.out.println("Please enter the product quantity:");
-        int quantity = sc.nextInt();
+        int quantity = scanner.nextInt();
         System.out.println("Please enter the product category:");
-        String category = sc.next();
+        String category = scanner.next();
         System.out.println("Please enter the product description:");
-        String description = sc.next();
+        String description = scanner.next();
         Product product = new Product();
+
+
         product.setName(name);
         product.setPrice(price);
         product.setQuantity(quantity);
         product.setCategory(category);
         product.setDescription(description);
-        ProductController productController = new ProductController();
         System.out.println(product);
-        Product creted =  productController.createProduct(product);
-        System.out.println( "Product Details " + creted);
+
+
+        Product created = productController.createProduct(product);
+        System.out.println("Product Details " + created);
     }
 }

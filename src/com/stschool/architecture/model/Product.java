@@ -78,5 +78,7 @@ public class Product {
                 ", manufactureDate='" + manufactureDate + '\'' +
                 '}';
     }
+
+
 }
 

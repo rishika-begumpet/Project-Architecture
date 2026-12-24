@@ -3,12 +3,13 @@ package com.stschool.architecture.ui;
 import com.stschool.architecture.controller.OrderController;
 import com.stschool.architecture.model.Order;
 import com.stschool.architecture.model.Product;
+import com.stschool.architecture.util.ScannerUtil;
 
 import java.util.Scanner;
 
 public class OrderUI {
     public void orderr() {
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = ScannerUtil.getScanner();
         System.out.println("Place the Order ");
         System.out.println("Enter the ID  : ");
          int id = scanner.nextInt();
@@ -20,7 +21,7 @@ public class OrderUI {
          int quantity = scanner.nextInt();
          System.out.println("Enter the Price : ");
          double price = scanner.nextDouble();
-
+        ScannerUtil.closed();
         Order order = new Order();
         order.setOrderId(id);
         order.setCustomerName(customerName);
